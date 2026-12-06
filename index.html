@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101b2d">
+  <title>Spielplan | Fußball-Termine</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root{--bg:#0b1220;--panel:#111d30;--panel2:#16243a;--line:#26364d;--muted:#9aabc1;--text:#f2f6fc;--green:#a3e635;--blue:#72b7ff;--orange:#ffc078}
+    *{box-sizing:border-box} body{margin:0;background:radial-gradient(ellipse at 80% -10%,#1c3550 0,transparent 42%),var(--bg);color:var(--text);font-family:"DM Sans",sans-serif;min-height:100vh}
+    .wrap{max-width:1180px;margin:auto;padding:36px 22px 70px}
+    header{display:flex;justify-content:space-between;align-items:flex-start;gap:20px;margin-bottom:28px}
+    .eyebrow{color:var(--green);font-weight:700;letter-spacing:.16em;text-transform:uppercase;font-size:11px}
+    h1{font:800 clamp(30px,5vw,48px)/1.08 Manrope,sans-serif;margin:10px 0 12px;letter-spacing:-.04em}
+    .intro{color:var(--muted);max-width:650px;line-height:1.6;margin:0}
+    .actions{display:flex;gap:10px;flex-wrap:wrap}
+    button{border:1px solid var(--line);border-radius:12px;padding:11px 15px;background:#1a2a41;color:var(--text);font:600 13px "DM Sans";cursor:pointer}
+    button.primary{background:var(--green);color:#15200a;border-color:var(--green)}button:hover{filter:brightness(1.08)}
+    .statusbar{display:flex;align-items:center;justify-content:space-between;gap:12px;background:#101d2e;border:1px solid var(--line);border-radius:15px;padding:13px 16px;margin:26px 0 30px;color:var(--muted);font-size:13px}
+    .status-left{display:flex;align-items:center;gap:9px}.dot{width:8px;height:8px;border-radius:50%;background:var(--green);box-shadow:0 0 14px #a3e65588}.dot.warn{background:var(--orange);box-shadow:none}
+    .section-head{display:flex;align-items:center;justify-content:space-between;margin:32px 0 14px}
+    h2{font:700 20px Manrope;margin:0;letter-spacing:-.02em}.count{color:var(--muted);font-size:12px}
+    .grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+    .team{background:linear-gradient(145deg,#142238,#101b2d);border:1px solid var(--line);border-radius:17px;padding:18px;min-width:0}
+    .teamtop{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:14px}
+    .teamname{font:700 16px Manrope}.tag{font-size:10px;text-transform:uppercase;letter-spacing:.1em;color:var(--blue);background:#1b3550;padding:6px 8px;border-radius:7px;white-space:nowrap}
+    .match{display:grid;grid-template-columns:74px 1fr;gap:13px;padding:13px 0;border-top:1px solid #26364d}
+    .date{font:700 14px Manrope;color:var(--green);line-height:1.4}.date small{display:block;color:var(--muted);font:500 11px "DM Sans"}
+    .fixture{font-weight:700;font-size:14px;line-height:1.45}.meta{display:flex;flex-wrap:wrap;gap:7px 13px;color:var(--muted);font-size:12px;margin-top:6px}
+    .meta span{display:inline-flex;align-items:center;gap:5px}.venue:before{content:"⌖";color:var(--blue)}
+    .empty{color:var(--muted);font-size:13px;line-height:1.6;padding:14px 0 3px}.source-error{color:var(--orange)}
+    .source{display:inline-block;margin-top:9px;color:#8fbfff;text-decoration:none;font-size:11px}.source:hover{text-decoration:underline}
+    .notice{border:1px solid #604b2b;background:#2a241b;color:#e8c99a;border-radius:12px;padding:12px 14px;font-size:12px;line-height:1.55;margin-top:20px}
+    footer{margin-top:32px;color:#71839b;font-size:11px;line-height:1.6}
+    @media(max-width:760px){.grid{grid-template-columns:1fr}header{display:block}.actions{margin-top:20px}.statusbar{align-items:flex-start;flex-direction:column}.wrap{padding:27px 15px 50px}}
+  </style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div>
+      <div class="eyebrow">Dein persönlicher Fußball-Überblick</div>
+      <h1>Die nächsten<br>Spiele im Blick.</h1>
+      <p class="intro">Alle kommenden Begegnungen deiner ausgewählten Vereinsmannschaften und DFB-Junioren-Nationalteams – chronologisch, mit Anstoßzeit und Spielort, soweit veröffentlicht.</p>
+    </div>
+    <div class="actions">
+      <button id="refresh" class="primary">↻ Aktualisieren</button>
+      <button id="allLinks">Quellseiten öffnen ↗</button>
+    </div>
+  </header>
+
+  <div class="statusbar">
+    <div class="status-left"><span class="dot" id="statusDot"></span><span id="statusText">Spielplan wird geladen …</span></div>
+    <span id="updatedAt">Letzter Datenabruf: –</span>
+  </div>
+
+  <div class="section-head"><h2>Vereinsmannschaften</h2><span class="count" id="clubCount"></span></div>
+  <div class="grid" id="clubs"></div>
+
+  <div class="section-head"><h2>DFB-Junioren-Nationalteams</h2><span class="count" id="dfbCount"></span></div>
+  <div class="grid" id="dfb"></div>
+
+  <div class="notice">Hinweis: Angezeigt werden ausschließlich zukünftige Termine. Bei den DFB-Teams können neben Länderspielen auch veröffentlichte Lehrgänge und Turnierzeiträume erscheinen. „Ort noch offen“ bedeutet, dass die Quelle noch keinen Spielort nennt.</div>
+  <footer>
+    Datenquellen: FUSSBALL.DE und DFB.de. Diese private Übersichtsseite ist unabhängig von den genannten Verbänden und Vereinen.
+    Die Seite lädt bei jedem Aufruf die zuletzt automatisch aktualisierte Datei. Der Hintergrundabruf läuft über GitHub Actions (standardmäßig alle 6 Stunden).
+  </footer>
+</div>
+<script>
+const $ = s => document.querySelector(s);
+const clubLinks = [
+  ["SG Orlen 1 (B-Junioren)","https://www.fussball.de/mannschaft/sg-orlen-1-sg-orlen-hessen/-/saison/2627/team-id/011MIB1K74000000VTVG0001VTR8C1K7#!/"],
+  ["SV Wiesbaden 1899","https://www.fussball.de/mannschaft/sv-wiesbaden-1899-sv-wiesbaden-hessen/-/saison/2627/team-id/011MIA3SL4000000VTVG0001VTR8C1K7#!/"],
+  ["Kickers Offenbach","https://www.fussball.de/mannschaft/kickers-offenbach-kickers-offenbach-hessen/-/saison/2627/team-id/011MIDUI2S000000VTVG0001VTR8C1K7#!/"],
+  ["FC Eddersheim","https://www.fussball.de/mannschaft/fc-eddersheim-fc-eddersheim-hessen/-/saison/2627/team-id/011MIA9IU8000000VTVG0001VTR8C1K7#!/"],
+  ["FV Biebrich 02","https://www.fussball.de/mannschaft/fv-biebrich-02-fv-biebrich-hessen/-/saison/2627/team-id/011MIEFU3K000000VTVG0001VTR8C1K7#!/"]
+];
+const dfbLinks = [
+ ["U 21","https://www.dfb.de/maenner/nationalmannschaften/u-21/spiele-und-termine"],
+ ["U 20","https://www.dfb.de/maenner/nationalmannschaften/u-20/spiele-und-termine"],
+ ["U 19","https://www.dfb.de/maenner/nationalmannschaften/u-19/spiele-und-termine"],
+ ["U 18","https://www.dfb.de/maenner/nationalmannschaften/u-18/spiele-und-termine"],
+ ["U 17","https://www.dfb.de/maenner/nationalmannschaften/u-17/spiele-und-termine"]
+];
+function esc(s=""){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
+function dateObj(s){if(!s)return null;let m=String(s).match(/^(\d{4})-(\d\d)-(\d\d)/);return m?new Date(+m[1],+m[2]-1,+m[3]):null}
+function prettyDate(s){let d=dateObj(s);return d?new Intl.DateTimeFormat("de-DE",{day:"2-digit",month:"2-digit"}).format(d):esc(s||"Termin");}
+function prettyWeek(s){let d=dateObj(s);return d?new Intl.DateTimeFormat("de-DE",{weekday:"short"}).format(d):""}
+function matchHTML(m){
+ const time=m.time||m.kickoffTime||"";
+ const venue=m.venue||m.address||m.location||"";
+ const comp=m.competition||m.league||"";
+ const home=m.home||m.homeTeam||m.homeSide?.name||"";
+ const away=m.away||m.awayTeam||m.awaySide?.name||"";
+ const title=m.title||((home&&away)?`${home} – ${away}`:m.event||"Termin");
+ return `<div class="match"><div class="date">${prettyDate(m.date||m.kickOff)}<small>${prettyWeek(m.date||m.kickOff)}${time?" · "+esc(time):""}</small></div><div><div class="fixture">${esc(title)}</div><div class="meta">${venue?`<span class="venue">${esc(venue)}</span>`:`<span>Spielort noch offen</span>`}${comp?`<span>${esc(comp)}</span>`:""}</div></div></div>`;
+}
+function card(team, matches, link, err){
+ const future=(matches||[]).filter(m=>{const d=dateObj(m.date||m.kickOff);return d && d>=new Date(new Date().setHours(0,0,0,0));}).sort((a,b)=>(a.date||a.kickOff).localeCompare(b.date||b.kickOff));
+ let body=future.length?future.map(matchHTML).join(""):`<div class="empty ${err?'source-error':''}">${err?`Abruf derzeit nicht möglich: ${esc(err)}`:"Aktuell sind keine zukünftigen Termine veröffentlicht."}</div>`;
+ return `<section class="team"><div class="teamtop"><div class="teamname">${esc(team)}</div><span class="tag">${future.length} Termin${future.length===1?"":"e"}</span></div>${body}<a class="source" href="${link}" target="_blank" rel="noopener">Original-Spielplan ansehen ↗</a></section>`;
+}
+async function load(){
+ $("#statusText").textContent="Daten werden aktualisiert …";
+ $("#statusDot").classList.remove("warn");
+ try{
+  const r=await fetch("./data/data.json?ts="+Date.now(),{cache:"no-store"});
+  if(!r.ok)throw new Error("Daten-Datei nicht erreichbar");
+  const data=await r.json();
+  const clubs=data.teams||[], dfb=data.dfb||[];
+  $("#clubs").innerHTML=clubLinks.map(([name,url])=>{const x=clubs.find(t=>t.name===name)||{};return card(name,x.matches,url,x.error)}).join("");
+  $("#dfb").innerHTML=dfbLinks.map(([name,url])=>{const x=dfb.find(t=>t.name===name)||{};return card("DFB "+name,x.matches,url,x.error)}).join("");
+  $("#clubCount").textContent=clubs.reduce((n,t)=>n+(t.matches||[]).filter(m=>dateObj(m.date||m.kickOff)>=new Date(new Date().setHours(0,0,0,0))).length,0)+" kommende Termine";
+  $("#dfbCount").textContent=dfb.reduce((n,t)=>n+(t.matches||[]).length,0)+" veröffentlichte Termine";
+  $("#updatedAt").textContent="Letzter Datenabruf: "+(data.updated_at?new Date(data.updated_at).toLocaleString("de-DE"):"noch nicht erfolgt");
+  const errors=[...clubs,...dfb].filter(x=>x.error).length;
+  $("#statusText").textContent=errors?`${errors} Quelle(n) derzeit nicht erreichbar – verfügbare Daten werden angezeigt.`:"Alle verfügbaren Quellen erfolgreich geladen.";
+  if(errors)$("#statusDot").classList.add("warn");
+ }catch(e){$("#statusText").textContent="Daten konnten nicht geladen werden: "+e.message;$("#statusDot").classList.add("warn");}
+}
+$("#refresh").addEventListener("click",load);
+$("#allLinks").addEventListener("click",()=>[...clubLinks,...dfbLinks].forEach((x,i)=>setTimeout(()=>window.open(x[1],"_blank","noopener"),i*120)));
+load();
+</script>
+</body>
+</html>

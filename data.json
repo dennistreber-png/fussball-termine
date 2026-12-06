@@ -1,0 +1,275 @@
+{
+  "updated_at": "2026-12-06T11:46:00+01:00",
+  "teams": [
+    {
+      "name": "SG Orlen 1 (B-Junioren)",
+      "team_id": "011MIB1K74000000VTVG0001VTR8C1K7",
+      "source": "https://www.fussball.de/mannschaft/sg-orlen-1-sg-orlen-hessen/-/saison/2627/team-id/011MIB1K74000000VTVG0001VTR8C1K7#!/",
+      "matches": [],
+      "error": "Erster automatischer Abruf steht noch aus. Bitte nach dem Hochladen den GitHub-Workflow einmal manuell starten."
+    },
+    {
+      "name": "SV Wiesbaden 1899",
+      "team_id": "011MIA3SL4000000VTVG0001VTR8C1K7",
+      "source": "https://www.fussball.de/mannschaft/sv-wiesbaden-1899-sv-wiesbaden-hessen/-/saison/2627/team-id/011MIA3SL4000000VTVG0001VTR8C1K7#!/",
+      "matches": [],
+      "error": "Erster automatischer Abruf steht noch aus. Bitte nach dem Hochladen den GitHub-Workflow einmal manuell starten."
+    },
+    {
+      "name": "Kickers Offenbach",
+      "team_id": "011MIDUI2S000000VTVG0001VTR8C1K7",
+      "source": "https://www.fussball.de/mannschaft/kickers-offenbach-kickers-offenbach-hessen/-/saison/2627/team-id/011MIDUI2S000000VTVG0001VTR8C1K7#!/",
+      "matches": [],
+      "error": "Erster automatischer Abruf steht noch aus. Bitte nach dem Hochladen den GitHub-Workflow einmal manuell starten."
+    },
+    {
+      "name": "FC Eddersheim",
+      "team_id": "011MIA9IU8000000VTVG0001VTR8C1K7",
+      "source": "https://www.fussball.de/mannschaft/fc-eddersheim-fc-eddersheim-hessen/-/saison/2627/team-id/011MIA9IU8000000VTVG0001VTR8C1K7#!/",
+      "matches": [],
+      "error": "Erster automatischer Abruf steht noch aus. Bitte nach dem Hochladen den GitHub-Workflow einmal manuell starten."
+    },
+    {
+      "name": "FV Biebrich 02",
+      "team_id": "011MIEFU3K000000VTVG0001VTR8C1K7",
+      "source": "https://www.fussball.de/mannschaft/fv-biebrich-02-fv-biebrich-hessen/-/saison/2627/team-id/011MIEFU3K000000VTVG0001VTR8C1K7#!/",
+      "matches": [],
+      "error": "Erster automatischer Abruf steht noch aus. Bitte nach dem Hochladen den GitHub-Workflow einmal manuell starten."
+    }
+  ],
+  "dfb": [
+    {
+      "name": "U 21",
+      "source": "https://www.dfb.de/maenner/nationalmannschaften/u-21/spiele-und-termine",
+      "matches": [
+        {
+          "date": "2027-03-21",
+          "title": "Lehrgang",
+          "venue": "",
+          "time": "",
+          "competition": "DFB-Termin"
+        },
+        {
+          "date": "2027-06-17",
+          "time": "21.00",
+          "title": "Deutschland – Niederlande (EM)",
+          "venue": "Arena e Demave, Tirana",
+          "competition": "DFB-Termin"
+        },
+        {
+          "date": "2027-06-20",
+          "time": "21.00",
+          "title": "Deutschland – Norwegen (EM)",
+          "venue": "Stadion Loro Borici, Shkodra",
+          "competition": "DFB-Termin"
+        },
+        {
+          "date": "2027-06-23",
+          "time": "21.00",
+          "title": "Deutschland – Belgien (EM)",
+          "venue": "Arena e Demave, Tirana",
+          "competition": "DFB-Termin"
+        }
+      ]
+    },
+    {
+      "name": "U 20",
+      "source": "https://www.dfb.de/maenner/nationalmannschaften/u-20/spiele-und-termine",
+      "matches": [
+        {
+          "date": "2027-03-22",
+          "title": "Lehrgang",
+          "venue": "",
+          "time": "",
+          "competition": "DFB-Termin"
+        },
+        {
+          "date": "2027-04-11",
+          "title": "Torwart-Camp",
+          "venue": "Sportschule Kaiserau",
+          "time": "",
+          "competition": "DFB-Termin"
+        }
+      ]
+    },
+    {
+      "name": "U 19",
+      "source": "https://www.dfb.de/maenner/nationalmannschaften/u-19/spiele-und-termine",
+      "matches": [
+        {
+          "date": "2027-02-08",
+          "title": "Lehrgang",
+          "venue": "Sportschule Kaiserau",
+          "time": "",
+          "competition": "DFB-Termin"
+        },
+        {
+          "date": "2027-02-28",
+          "title": "Lehrgang",
+          "venue": "Sportschule Kaiserau",
+          "time": "",
+          "competition": "DFB-Termin"
+        },
+        {
+          "date": "2027-03-21",
+          "title": "3. EM-Qualifikationsrunde",
+          "venue": "",
+          "time": "",
+          "competition": "DFB-Termin"
+        },
+        {
+          "date": "2027-04-11",
+          "title": "Torwart-Camp",
+          "venue": "Sportschule Kaiserau",
+          "time": "",
+          "competition": "DFB-Termin"
+        },
+        {
+          "date": "2027-04-24",
+          "title": "Lehrgang mit Länderspiel",
+          "venue": "",
+          "time": "",
+          "competition": "DFB-Termin"
+        },
+        {
+          "date": "2027-06-06",
+          "title": "EM-Vorbereitung (bei Qualifikation)",
+          "venue": "",
+          "time": "",
+          "competition": "DFB-Termin"
+        },
+        {
+          "date": "2027-06-15",
+          "title": "EM (bei Qualifikation)",
+          "venue": "Tschechien",
+          "time": "",
+          "competition": "DFB-Termin"
+        }
+      ]
+    },
+    {
+      "name": "U 18",
+      "source": "https://www.dfb.de/maenner/nationalmannschaften/u-18/spiele-und-termine",
+      "matches": [
+        {
+          "date": "2027-02-08",
+          "title": "Lehrgang",
+          "venue": "DFB-Campus, Frankfurt",
+          "time": "",
+          "competition": "DFB-Termin"
+        },
+        {
+          "date": "2027-02-28",
+          "title": "Lehrgang",
+          "venue": "",
+          "time": "",
+          "competition": "DFB-Termin"
+        },
+        {
+          "date": "2027-03-21",
+          "title": "1. Runde EM-Qualifikation",
+          "venue": "",
+          "time": "",
+          "competition": "DFB-Termin"
+        },
+        {
+          "date": "2027-04-11",
+          "title": "Torwart-Camp",
+          "venue": "Sportschule Kaiserau",
+          "time": "",
+          "competition": "DFB-Termin"
+        },
+        {
+          "date": "2027-05-24",
+          "title": "Lehrgang mit Länderspiel",
+          "venue": "",
+          "time": "",
+          "competition": "DFB-Termin"
+        },
+        {
+          "date": "2027-05-27",
+          "time": "tbc",
+          "title": "Deutschland – N.N. (LSP)",
+          "venue": "tbd",
+          "competition": "DFB-Termin"
+        }
+      ]
+    },
+    {
+      "name": "U 17",
+      "source": "https://www.dfb.de/maenner/nationalmannschaften/u-17/spiele-und-termine",
+      "matches": [
+        {
+          "date": "2027-01-06",
+          "title": "Wintertrainingslager",
+          "venue": "Pinatar, Spanien",
+          "time": "",
+          "competition": "DFB-Termin"
+        },
+        {
+          "date": "2027-02-09",
+          "title": "Algarve Cup",
+          "venue": "Portugal",
+          "time": "",
+          "competition": "DFB-Termin"
+        },
+        {
+          "date": "2027-02-11",
+          "time": "12.00",
+          "title": "Deutschland – Spanien (LSP)",
+          "venue": "Estadio Municipal, Lagos",
+          "competition": "DFB-Termin"
+        },
+        {
+          "date": "2027-02-13",
+          "time": "16.00",
+          "title": "Portugal – Deutschland (LSP)",
+          "venue": "Estadio Municipal, Lagos",
+          "competition": "DFB-Termin"
+        },
+        {
+          "date": "2027-02-16",
+          "time": "16.00",
+          "title": "Niederlande – Deutschland (LSP)",
+          "venue": "Estadio Municipal, Lagos",
+          "competition": "DFB-Termin"
+        },
+        {
+          "date": "2027-03-18",
+          "title": "Vorbereitungslehrgang",
+          "venue": "",
+          "time": "",
+          "competition": "DFB-Termin"
+        },
+        {
+          "date": "2027-03-21",
+          "title": "2. Runde EM-Qualifikation",
+          "venue": "",
+          "time": "",
+          "competition": "DFB-Termin"
+        },
+        {
+          "date": "2027-04-11",
+          "title": "Torwart-Camp",
+          "venue": "Sportschule Kaiserau",
+          "time": "",
+          "competition": "DFB-Termin"
+        },
+        {
+          "date": "2027-05-18",
+          "title": "EM-Vorbereitung (bei Qualifikation)",
+          "venue": "",
+          "time": "",
+          "competition": "DFB-Termin"
+        },
+        {
+          "date": "2027-05-24",
+          "title": "EM in Lettland (bei Qualifikation)",
+          "venue": "Lettland",
+          "time": "",
+          "competition": "DFB-Termin"
+        }
+      ]
+    }
+  ]
+}
