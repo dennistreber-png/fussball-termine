@@ -107,7 +107,10 @@ async function load(){
  $("#statusText").textContent="Daten werden aktualisiert …";
  $("#statusDot").classList.remove("warn");
  try{
-  const r=await fetch("./data/data.json?ts="+Date.now(),{cache:"no-store"});
+const r = await fetch("./data.json?ts=" + Date.now(), {
+cache: "no-store"
+});
+ 
   if(!r.ok)throw new Error("Daten-Datei nicht erreichbar");
   const data=await r.json();
   const clubs=data.teams||[], dfb=data.dfb||[];
